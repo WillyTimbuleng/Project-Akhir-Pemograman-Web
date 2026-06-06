@@ -18,78 +18,78 @@ DROP TABLE IF EXISTS users;
 -- ------------------------------------------------------------
 --  Tabel users
 -- ------------------------------------------------------------
-CREATE TABLE users (
-    id         INT AUTO_INCREMENT PRIMARY KEY,
-    nama       VARCHAR(100)            NOT NULL,
-    email      VARCHAR(150)            NOT NULL UNIQUE,
-    password   VARCHAR(255)            NOT NULL,
-    role       ENUM('admin','member')  NOT NULL DEFAULT 'member',
-    created_at TIMESTAMP               NOT NULL DEFAULT CURRENT_TIMESTAMP
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+        CREATE TABLE users (
+            id         INT AUTO_INCREMENT PRIMARY KEY,
+            nama       VARCHAR(100)            NOT NULL,
+            email      VARCHAR(150)            NOT NULL UNIQUE,
+            password   VARCHAR(255)            NOT NULL,
+            role       ENUM('admin','member')  NOT NULL DEFAULT 'member',
+            created_at TIMESTAMP               NOT NULL DEFAULT CURRENT_TIMESTAMP
+        ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
--- ------------------------------------------------------------
---  Tabel paket (paket wisata)
--- ------------------------------------------------------------
-CREATE TABLE paket (
-    id         INT AUTO_INCREMENT PRIMARY KEY,
-    nama_paket VARCHAR(150)  NOT NULL,
-    tipe       ENUM('trip_3_pulau','diving','snorkeling','paket_kombo') NOT NULL DEFAULT 'trip_3_pulau',
-    deskripsi  TEXT          NOT NULL,
-    durasi     VARCHAR(50)   NOT NULL DEFAULT '1 Hari',
-    harga      DECIMAL(12,2) NOT NULL DEFAULT 0,
-    kapasitas  INT           NOT NULL DEFAULT 1,
-    fasilitas  TEXT          NULL,
-    gambar     VARCHAR(255)  NOT NULL DEFAULT '',
-    warna      CHAR(6)       NOT NULL DEFAULT '0a6e8c',
-    tersedia   TINYINT(1)    NOT NULL DEFAULT 1,
-    created_at TIMESTAMP     NOT NULL DEFAULT CURRENT_TIMESTAMP
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+        -- ------------------------------------------------------------
+        --  Tabel paket (paket wisata)
+        -- ------------------------------------------------------------
+        CREATE TABLE paket (
+            id         INT AUTO_INCREMENT PRIMARY KEY,
+            nama_paket VARCHAR(150)  NOT NULL,
+            tipe       ENUM('trip_3_pulau','diving','snorkeling','paket_kombo') NOT NULL DEFAULT 'trip_3_pulau',
+            deskripsi  TEXT          NOT NULL,
+            durasi     VARCHAR(50)   NOT NULL DEFAULT '1 Hari',
+            harga      DECIMAL(12,2) NOT NULL DEFAULT 0,
+            kapasitas  INT           NOT NULL DEFAULT 1,
+            fasilitas  TEXT          NULL,
+            gambar     VARCHAR(255)  NOT NULL DEFAULT '',
+            warna      CHAR(6)       NOT NULL DEFAULT '0a6e8c',
+            tersedia   TINYINT(1)    NOT NULL DEFAULT 1,
+            created_at TIMESTAMP     NOT NULL DEFAULT CURRENT_TIMESTAMP
+        ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
--- ------------------------------------------------------------
---  Tabel galeri (foto)
--- ------------------------------------------------------------
-CREATE TABLE galeri (
-    id         INT AUTO_INCREMENT PRIMARY KEY,
-    judul      VARCHAR(150)  NOT NULL,
-    deskripsi  TEXT          NULL,
-    nama_file  VARCHAR(255)  NOT NULL DEFAULT '',
-    kategori   ENUM('underwater','pulau','aktivitas','lainnya') NOT NULL DEFAULT 'lainnya',
-    warna      CHAR(6)       NOT NULL DEFAULT '0a6e8c',
-    created_at TIMESTAMP     NOT NULL DEFAULT CURRENT_TIMESTAMP
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+        -- ------------------------------------------------------------
+        --  Tabel galeri (foto)
+        -- ------------------------------------------------------------
+        CREATE TABLE galeri (
+            id         INT AUTO_INCREMENT PRIMARY KEY,
+            judul      VARCHAR(150)  NOT NULL,
+            deskripsi  TEXT          NULL,
+            nama_file  VARCHAR(255)  NOT NULL DEFAULT '',
+            kategori   ENUM('underwater','pulau','aktivitas','lainnya') NOT NULL DEFAULT 'lainnya',
+            warna      CHAR(6)       NOT NULL DEFAULT '0a6e8c',
+            created_at TIMESTAMP     NOT NULL DEFAULT CURRENT_TIMESTAMP
+        ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
--- ------------------------------------------------------------
---  Tabel pemesanan (booking paket)
--- ------------------------------------------------------------
-CREATE TABLE pemesanan (
-    id            INT AUTO_INCREMENT PRIMARY KEY,
-    user_id       INT           NULL,
-    paket_id      INT           NOT NULL,
-    nama_pemesan  VARCHAR(100)  NOT NULL,
-    email_pemesan VARCHAR(100)  NOT NULL,
-    no_hp         VARCHAR(20)   NOT NULL,
-    tanggal_trip  DATE          NOT NULL,
-    jumlah_orang  INT           NOT NULL DEFAULT 1,
-    total_harga   DECIMAL(12,2) NOT NULL DEFAULT 0,
-    status        ENUM('pending','dikonfirmasi','dibatalkan','selesai') NOT NULL DEFAULT 'pending',
-    catatan       TEXT          NULL,
-    created_at    TIMESTAMP     NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    CONSTRAINT fk_pesan_user  FOREIGN KEY (user_id)  REFERENCES users(id) ON DELETE SET NULL,
-    CONSTRAINT fk_pesan_paket FOREIGN KEY (paket_id) REFERENCES paket(id) ON DELETE CASCADE
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+        -- ------------------------------------------------------------
+        --  Tabel pemesanan (booking paket)
+        -- ------------------------------------------------------------
+        CREATE TABLE pemesanan (
+            id            INT AUTO_INCREMENT PRIMARY KEY,
+            user_id       INT           NULL,
+            paket_id      INT           NOT NULL,
+            nama_pemesan  VARCHAR(100)  NOT NULL,
+            email_pemesan VARCHAR(100)  NOT NULL,
+            no_hp         VARCHAR(20)   NOT NULL,
+            tanggal_trip  DATE          NOT NULL,
+            jumlah_orang  INT           NOT NULL DEFAULT 1,
+            total_harga   DECIMAL(12,2) NOT NULL DEFAULT 0,
+            status        ENUM('pending','dikonfirmasi','dibatalkan','selesai') NOT NULL DEFAULT 'pending',
+            catatan       TEXT          NULL,
+            created_at    TIMESTAMP     NOT NULL DEFAULT CURRENT_TIMESTAMP,
+            CONSTRAINT fk_pesan_user  FOREIGN KEY (user_id)  REFERENCES users(id) ON DELETE SET NULL,
+            CONSTRAINT fk_pesan_paket FOREIGN KEY (paket_id) REFERENCES paket(id) ON DELETE CASCADE
+        ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
--- ------------------------------------------------------------
---  Tabel pesan (kontak)
--- ------------------------------------------------------------
-CREATE TABLE pesan (
-    id           INT AUTO_INCREMENT PRIMARY KEY,
-    nama         VARCHAR(100) NOT NULL,
-    email        VARCHAR(100) NOT NULL,
-    subjek       VARCHAR(150) NOT NULL,
-    isi_pesan    TEXT         NOT NULL,
-    sudah_dibaca TINYINT(1)   NOT NULL DEFAULT 0,
-    created_at   TIMESTAMP    NOT NULL DEFAULT CURRENT_TIMESTAMP
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+        -- ------------------------------------------------------------
+        --  Tabel pesan (kontak)
+        -- ------------------------------------------------------------
+        CREATE TABLE pesan (
+            id           INT AUTO_INCREMENT PRIMARY KEY,
+            nama         VARCHAR(100) NOT NULL,
+            email        VARCHAR(100) NOT NULL,
+            subjek       VARCHAR(150) NOT NULL,
+            isi_pesan    TEXT         NOT NULL,
+            sudah_dibaca TINYINT(1)   NOT NULL DEFAULT 0,
+            created_at   TIMESTAMP    NOT NULL DEFAULT CURRENT_TIMESTAMP
+        ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- ============================================================
 --  DATA AWAL
